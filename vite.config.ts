@@ -1,11 +1,16 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import legacy from '@vitejs/plugin-legacy'
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
-  build: {
-    target: ['es2020', 'safari14'],
-    cssTarget: 'safari14',
-  },
+  plugins: [
+    react(),
+    tailwindcss(),
+    legacy({
+      targets: ['ios >= 14', 'safari >= 14'],
+      modernPolyfills: true,
+    }),
+  ],
+  build: { cssTarget: 'safari14' },
 })
